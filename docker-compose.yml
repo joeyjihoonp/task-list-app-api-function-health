@@ -1,0 +1,41 @@
+services:
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "5098:5098"
+    env_file:
+      - .env
+    volumes:
+      - ./data:/app/data
+    restart: unless-stopped
+
+  migrate:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /app
+    env_file:
+      - .env
+    environment:
+      - Data__Directory=/app/data
+    volumes:
+      - .:/app
+    entrypoint: /bin/sh -c
+    command:
+      - |
+        mkdir -p data
+        dotnet tool install -g dotnet-ef
+        export PATH="$$PATH:/root/.dotnet/tools"
+        dotnet restore
+        dotnet ef database update --project src/TaskListApi
+    profiles:
+      - tools
+
+  test:
+    image: mcr.microsoft.com/dotnet/sdk:10.0
+    working_dir: /app/src/TaskListApi.Tests
+    volumes:
+      - .:/app
+    command: dotnet test
+    profiles:
+      - tools

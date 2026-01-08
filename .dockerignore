@@ -1,0 +1,40 @@
+# Git
+.git
+.gitignore
+
+# IDE and editor files
+.idea
+.vscode
+*.swp
+*.swo
+.DS_Store
+
+# Build outputs
+**/bin
+**/obj
+**/out
+
+# Test results
+**/TestResults
+
+# NuGet
+*.nupkg
+
+# Database files (will be created at runtime)
+*.db
+*.db-shm
+*.db-wal
+
+# Documentation and non-essential files
+*.md
+!README.md
+LICENSE
+
+# Docker files (no need to copy these into the image)
+Dockerfile*
+docker-compose*
+.dockerignore
+
+# Claude/AI files
+.claude
+CLAUDE.md

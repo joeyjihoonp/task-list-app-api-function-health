@@ -1,0 +1,30 @@
+# Build outputs
+**/bin/
+**/obj/
+
+# Database
+/data/
+*.db
+*.db-shm
+*.db-wal
+
+# Secrets and environment
+.env
+
+# IDE
+.vs/
+.vscode/
+.idea/
+*.user
+*.suo
+*.userosscache
+*.sln.docstates
+
+# macOS
+.DS_Store
+
+# Logs
+*.log
+
+# AI
+CLAUDE.md
