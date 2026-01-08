@@ -21,7 +21,7 @@ cp .env.example .env
 ### Run
 
 ```bash
-make migrate   # Apply database migrations
+make migrate   # Apply database migrations (MUST BE RAN FIRST)
 make up        # Start the API
 make test      # Run tests (27 tests)
 make down      # Stop
